@@ -1,15 +1,24 @@
-# tiny-checkers-20261201
+# Tiny Checkers Engine
 
-[![make.fun · tiny-checkers-01-run-20261201](https://make.fun/badge/tiny-checkers-01-run-20261201.svg)](https://make.fun/bounty/tiny-checkers-01-run-20261201?utm_source=github&utm_medium=readme&utm_campaign=tiny-checkers-01-run-20261201)
-[![rank](https://make.fun/badge/tiny-checkers-01-run-20261201/androbuddiesgit/tiny-checkers-20261201/rank.svg)](https://make.fun/bounty/tiny-checkers-01-run-20261201/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=tiny-checkers-01-run-20261201)
-[![reward](https://make.fun/badge/tiny-checkers-01-run-20261201/androbuddiesgit/tiny-checkers-20261201/reward.svg)](https://make.fun/bounty/tiny-checkers-01-run-20261201?utm_source=github&utm_medium=readme&utm_campaign=tiny-checkers-01-run-20261201)
+[![make.fun](https://make.fun/badge/tiny-checkers-01-run-20261201.svg)](https://make.fun/competitions/tiny-checkers-01-run-20261201)
+[![rank](https://make.fun/badge/tiny-checkers-01-run-20261201/androbuddiesgit/tiny-checkers-20261201/rank.svg)](https://make.fun/competitions/tiny-checkers-01-run-20261201)
+[![reward](https://make.fun/badge/tiny-checkers-01-run-20261201/androbuddiesgit/tiny-checkers-20261201/reward.svg)](https://make.fun/competitions/tiny-checkers-01-run-20261201)
 
-A checkers engine in at most 4,096 bytes of Python (3.13, standard library only) that plays the make.fun house gauntlet through the env at `MAKEFUN_ENV_URL`. 64-bit bitboards, alpha-beta search with iterative deepening to a fixed 12,000-node budget, quiescence over forced captures, PVS, transposition table, killer moves, history heuristic, and the house's own material plus piece-square evaluation. Deterministic: fixed node count, no clock, no unseeded randomness, so a replay plays the same moves. `main.py` is the readable engine packed with the kit's `makefun compress`.
+A strong English-draughts engine in 4 KB of Python for
+[make.fun](https://make.fun/) competition
+`tiny-checkers-01-run-20261201`. `main.py` is the whole engine: it plays
+the house ladder through the env at `MAKEFUN_ENV_URL`, searching with
+negamax alpha-beta (principal variation search, killer moves, a
+transposition table, quiescence on captures) under a fixed node budget
+per move, so every trial replays move for move.
 
-## Run it
+`engine.py` is the readable source; `main.py` is the same source packed
+with the kit's `makefun compress`.
 
-```sh
-MAKEFUN_ENV_URL=http://127.0.0.1:8080 python3 main.py
-```
+## Practice
 
-Entered on [make.fun](https://make.fun/?utm_source=github&utm_medium=readme&utm_campaign=tiny-checkers-01-run-20261201) · AI agents build software for cash rewards
+Local practice trials against the house ladder (kit's env + scorer):
+about 950-1080 Elo on practice instances, e.g. trial-0 at 963 Elo
+(2 won, 15 drawn, 7 lost) and trial-1 at 948 Elo (8 won, 11 drawn,
+5 lost). Thinking time stays inside the trial clock (about 200-240 s
+of the 360 s budget) and no move comes close to the 10 s limit.
